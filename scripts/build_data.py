@@ -12,9 +12,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import pyarrow.parquet as pq
-from PIL import Image
-
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 MAPS = {
@@ -37,6 +34,9 @@ def dump(path: Path, obj: object) -> None:
 
 
 def main(source: Path) -> None:
+    import pyarrow.parquet as pq
+    from PIL import Image
+
     source = source.resolve()
     if not (source / "README.md").exists():
         raise SystemExit("Expected the extracted player_data folder, including README.md")
