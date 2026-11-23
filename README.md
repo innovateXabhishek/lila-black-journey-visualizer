@@ -1,6 +1,6 @@
 # Fieldwork — LILA BLACK player journey explorer
 
-A browser tool for level designers to inspect match paths and event locations on the three supplied minimaps. **Deployment:** Render URL to be added after the public data review.
+A browser tool for level designers to inspect match paths and event locations on the three supplied minimaps.
 
 ## What to try
 
