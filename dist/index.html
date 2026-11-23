@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d171b" />
+  <title>Fieldwork — LILA BLACK player journeys</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">L</span><div><strong>FIELDWORK</strong><small>PLAYER JOURNEY EXPLORER</small></div></div>
+      <div class="top-meta"><span class="live-dot"></span> LILA BLACK <span class="divider"></span> 10–14 FEB 2026 <span class="divider"></span> PRODUCTION TELEMETRY</div>
+      <button id="helpButton" class="icon-button" aria-label="Open guide" title="Guide">?</button>
+    </header>
+
+    <aside class="sidebar">
+      <div class="section-label">01 / EXPLORE</div>
+      <h1>Find the story<br>in every match.</h1>
+      <p class="intro">Follow player routes, locate encounters, and see which parts of the map draw attention.</p>
+      <label class="field-label">MAP</label>
+      <div id="mapChoices" class="map-choices" role="group" aria-label="Map"></div>
+      <label class="field-label" for="dateSelect">DATE</label>
+      <select id="dateSelect"><option value="all">All five days</option></select>
+      <div class="field-row"><label class="field-label" for="matchSearch">MATCH</label><span id="matchCount" class="quiet"></span></div>
+      <input id="matchSearch" type="search" placeholder="Search match ID" autocomplete="off" />
+      <select id="matchSelect" size="6" aria-label="Select match"></select>
+      <div class="sidebar-note">Select a match to inspect its journey. Heatmaps summarize every match on this map and date, even when one match is selected.</div>
+      <div class="bottom-stamp">DATA WINDOW <strong>FEB 10 — FEB 14</strong><br>FEB 14 IS A PARTIAL DAY</div>
+    </aside>
+
+    <main class="workspace">
+      <div class="workspace-head">
+        <div><div class="eyebrow" id="mapEyebrow">MAP 01 / 03</div><h2 id="mapTitle">Ambrose Valley</h2><div id="matchSubtitle" class="subtitle">Loading telemetry…</div></div>
+        <div class="head-actions"><button id="resetView" class="text-button">Reset view</button><span class="vertical-rule"></span><span class="small-label">MAP VIEW</span><span class="view-pill">TOP DOWN</span></div>
+      </div>
+      <div class="metric-strip" id="metrics"></div>
+      <div class="toolbar">
+        <div class="toolbar-group"><span class="tool-label">OVERLAY</span>
+          <button class="seg active" data-heat="none">Paths</button><button class="seg" data-heat="traffic">Traffic</button><button class="seg" data-heat="kill">Kills</button><button class="seg" data-heat="death">Deaths</button>
+        </div>
+        <div class="toolbar-group marker-toggles"><span class="tool-label">MARKERS</span>
+          <label><input type="checkbox" data-event="kill" checked><i class="dot kill"></i>Kills</label>
+          <label><input type="checkbox" data-event="death" checked><i class="dot death"></i>Deaths</label>
+          <label><input type="checkbox" data-event="storm" checked><i class="dot storm"></i>Storm</label>
+          <label><input type="checkbox" data-event="loot" checked><i class="dot loot"></i>Loot</label>
+        </div>
+      </div>
+      <div class="map-area">
+        <div class="map-stage" id="mapStage">
+          <img id="mapImage" alt="" draggable="false" />
+          <canvas id="heatCanvas" aria-hidden="true"></canvas>
+          <canvas id="routeCanvas" aria-label="Player journeys and events on minimap"></canvas>
+          <div class="map-corner top-left"><span class="crosshair">⊕</span> <span id="mapCoordinate">WORLD X / Z</span></div>
+          <div class="map-corner bottom-left">N <span class="north-arrow">↑</span></div>
+          <div class="map-corner bottom-right" id="heatCaption">PATHS · SELECTED MATCH</div>
+          <div class="tooltip" id="mapTooltip" hidden></div>
+        </div>
+        <div class="map-legend"><span><i class="line human"></i>Human route</span><span><i class="line bot"></i>Bot route</span><span><i class="head human"></i>Current position</span><span class="legend-help">Hover markers for detail</span></div>
+      </div>
+      <div class="timeline-panel">
+        <div class="timeline-top"><div><span class="section-label">MATCH PLAYBACK</span><span id="playbackState" class="playback-state">PAUSED</span></div><div id="timeLabel" class="time-label">00:00 / 00:00</div></div>
+        <div class="playback-row"><button id="playButton" class="play-button" aria-label="Play match">▶</button><input id="timeSlider" type="range" min="0" max="1" value="1" step="1" aria-label="Match time"><select id="speedSelect" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select></div>
+        <div class="timeline-foot"><span>MATCH START</span><span>DRAG TO SCRUB</span><span>MATCH END</span></div>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div class="inspector-title"><span class="section-label">02 / INSPECT</span><span class="inspector-symbol">↗</span></div>
+      <h3>Inside the match</h3>
+      <p id="inspectorIntro" class="inspector-intro">Pick a player to isolate their route and see their events.</p>
+      <div class="field-row"><span class="field-label">PLAYERS</span><button id="clearPlayer" class="subtle-link" hidden>Show all</button></div>
+      <div class="player-list" id="playerList"></div>
+      <div class="field-row events-title"><span class="field-label">EVENT FEED</span><span id="eventCount" class="quiet"></span></div>
+      <div id="eventFeed" class="event-feed"></div>
+      <div class="inspector-footer">Movement samples are connected in recorded order. Marker labels reflect the source event names; they do not identify an unseen opponent or victim.</div>
+    </aside>
+  </div>
+  <dialog id="guide"><form method="dialog"><button class="dialog-close" aria-label="Close guide">×</button><div class="section-label">READING THE MAP</div><h2>A quick field guide</h2><p>Choose a map and date, then select a match. Scrub or play its timeline to watch human and bot paths develop. Click a player to follow one route; click an event in the feed to jump to that moment.</p><p><strong>Heatmaps</strong> summarize all matches on the selected map and date. Traffic counts human movement samples, while kills and deaths group the corresponding source events. Storm deaths appear as a separate marker, not in the regular death heatmap.</p><p><strong>Coordinates</strong> use world X and Z. The source map scale and origin produce normalized coordinates; vertical Z is flipped for the image. Elevation Y is not plotted.</p><button class="dialog-done">Back to map</button></form></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
