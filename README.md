@@ -2,6 +2,8 @@
 
 A browser tool for level designers to inspect match paths and event locations on the three supplied minimaps.
 
+**Live tool:** https://lila-black-fieldwork.onrender.com
+
 ## What to try
 
 1. Pick a map and date. The match list narrows to the selection; search an ID if needed.
